@@ -145,11 +145,13 @@ done
 pass "everything the parent pins is ignored by the vendored Dependabot file"
 
 # The wrapper and the workflow are vendored too, so what Dependabot would bump in them is ignored
-# in a service and watched here instead: the Maven version through the runtime module's wrapper,
+# in a service and watched here instead: the wrapper and its Maven through the runtime module,
 # and each action through tests.yml, which Dependabot reads and which must name the version the
 # vendored workflow does. A bump of tests.yml alone goes red here until spring/verify.yml follows.
 grep -q '"org.apache.maven:apache-maven"' spring/dependabot.yml \
   || fail "spring/dependabot.yml does not ignore the Maven the vendored wrapper names"
+grep -q '"org.apache.maven.wrapper:maven-wrapper"' spring/dependabot.yml \
+  || fail "spring/dependabot.yml does not ignore the vendored wrapper itself"
 for use in $(sed -n 's/^ *- uses: *\([^ ]*\).*/\1/p' spring/verify.yml | sort -u); do
   action=${use%@*}
   grep -q "\"$action\"" spring/dependabot.yml || fail "spring/dependabot.yml does not ignore $action, which the vendored workflow uses"
