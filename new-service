@@ -235,7 +235,7 @@ EOF
 cat > compose.yaml <<EOF
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_DB: $SCHEMA
       POSTGRES_USER: $SCHEMA
